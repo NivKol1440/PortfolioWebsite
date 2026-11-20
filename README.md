@@ -1,6 +1,8 @@
-# kolothgroup
+# Portfolio Website
 
-Portfolio website for **Nivedh Koloth Shijan** — built with Flask, **You can build your own Website too... Learn how to below!**
+Portfolio website for — built with Flask-Python, CSS, HTML 5, 
+
+Build your own portfolio website from the base
 
 ## Features
 
