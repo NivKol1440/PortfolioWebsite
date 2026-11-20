@@ -21,8 +21,11 @@ python app.py
 Visit `http://127.0.0.1:1440`
 
 To receive email alerts for each visit from a browser that opted in, configure `VISITOR_NOTIFICATION_EMAIL`, `SMTP_USERNAME`, and `SMTP_PASSWORD` in the server environment. `SMTP_FROM` defaults to `SMTP_USERNAME`; `SMTP_HOST` defaults to `smtp.gmail.com` and `SMTP_PORT` to `465`. Never commit email credentials.
+**Render does not let outgoing alerts for example while using smpt; email may not recieved or sent**
+
 
 ## Deploy to Render
 
 - **Build Command:** `pip install -r requirements.txt`
 - **Start Command:** `gunicorn app:app`
+
