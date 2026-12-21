@@ -2198,9 +2198,15 @@ body:has(#page-bluegate.active) #particles {
     font-weight: 700;
 }
 
-.bluegate-platform svg {
+.bluegate-platform svg,
+.bluegate-platform img {
     width: 22px;
     height: 22px;
+    object-fit: contain;
+}
+
+.bluegate-platform img {
+    filter: brightness(0) invert(1);
 }
 
 .bluegate-download {

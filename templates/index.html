@@ -275,6 +275,10 @@
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path fill="#0078d4" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/>
                                         </svg>
+                                    {% elif group.id == 'linux' %}
+                                        <img src="{{ url_for('static', filename='images/Logos/linux.svg') }}" alt="" aria-hidden="true">
+                                    {% elif group.id == 'macos' %}
+                                        <img src="{{ url_for('static', filename='images/Logos/apple.svg') }}" alt="" aria-hidden="true">
                                     {% endif %}
                                     {{ group.label }}
                                 </h2>
