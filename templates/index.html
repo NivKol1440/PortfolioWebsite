@@ -262,23 +262,33 @@
     <main class="tab-page {% if active_tab == 'bluegate' %}active{% endif %}" id="page-bluegate">
         <section class="shop-hero bluegate-hero" aria-labelledby="bluegate-title">
             <img class="shop-hero-silhouette" src="{{ url_for('static', filename='images/Logos/Logo.png') }}" alt="" aria-hidden="true">
-            <p class="shop-eyebrow">BLUEGATE · DOWNLOAD</p>
+            <p class="shop-eyebrow">BLUEGATE · VERSION 0.1.0</p>
             <h1 id="bluegate-title">Blue<span>gate</span></h1>
-            <p class="shop-intro">Bluegate v0.1.0 is available for Windows. Choose the installer that works best for you.</p>
-            {% if bluegate_download_options|selectattr('url')|list %}
-                <div class="bluegate-downloads" aria-label="Bluegate Windows installers">
-                    {% for option in bluegate_download_options %}
-                        {% if option.url %}
-                            <a class="bluegate-download" href="{{ option.url }}">{{ option.label }} <span aria-hidden="true">↓</span></a>
+            <p class="shop-intro">Choose the Bluegate v0.1.0 download for your operating system and processor.</p>
+            {% if bluegate_download_groups|selectattr('available')|list %}
+                <div class="bluegate-platform-grid">
+                    {% for group in bluegate_download_groups %}
+                        {% if group.available %}
+                            <section class="bluegate-platform-card" aria-labelledby="bluegate-platform-{{ group.id }}">
+                                <h2 class="bluegate-platform" id="bluegate-platform-{{ group.id }}">
+                                    {% if group.id == 'windows' %}
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path fill="#0078d4" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/>
+                                        </svg>
+                                    {% endif %}
+                                    {{ group.label }}
+                                </h2>
+                                <div class="bluegate-downloads" aria-label="{{ group.label }} downloads">
+                                    {% for option in group.options %}
+                                        {% if option.url %}
+                                            <a class="bluegate-download" href="{{ option.url }}">{{ option.label }} <span aria-hidden="true">↓</span></a>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </section>
                         {% endif %}
                     {% endfor %}
                 </div>
-                <span class="bluegate-platform">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path fill="#0078d4" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/>
-                    </svg>
-                    <span>Windows 11 · Version 0.1.0</span>
-                </span>
                 <a class="bluegate-release-link" href="https://github.com/NivKol1440/bluegate/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Release notes <span aria-hidden="true">↗</span></a>
             {% else %}
                 <span class="shop-status"><span aria-hidden="true"></span> Download link coming soon</span>
