@@ -262,38 +262,53 @@
     <main class="tab-page {% if active_tab == 'xbluegate' %}active{% endif %}" id="page-xbluegate">
         <section class="shop-hero xbluegate-hero" aria-labelledby="xbluegate-title">
             <img class="shop-hero-silhouette" src="{{ url_for('static', filename='images/Logos/Logo.png') }}" alt="" aria-hidden="true">
-            <p class="shop-eyebrow">XBLUEGATE · VERSION 0.1.0</p>
+            <p class="shop-eyebrow">XBLUEGATE · DOWNLOAD</p>
             <h1 id="xbluegate-title">xBluegate</h1>
-            <p class="shop-intro">Choose the xBluegate v0.1.0 download for your operating system and processor.</p>
-            {% if xbluegate_download_groups|selectattr('available')|list %}
-                <div class="xbluegate-platform-grid">
-                    {% for group in xbluegate_download_groups %}
-                        {% if group.available %}
-                            <section class="xbluegate-platform-card" aria-labelledby="xbluegate-platform-{{ group.id }}">
-                                <h2 class="xbluegate-platform" id="xbluegate-platform-{{ group.id }}">
-                                    {% if group.id == 'windows' %}
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <path fill="#0078d4" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/>
-                                        </svg>
-                                    {% elif group.id == 'linux' %}
-                                        <img src="{{ url_for('static', filename='images/Logos/linux.svg') }}" alt="" aria-hidden="true">
-                                    {% elif group.id == 'macos' %}
-                                        <img src="{{ url_for('static', filename='images/Logos/apple.svg') }}" alt="" aria-hidden="true">
-                                    {% endif %}
-                                    {{ group.label }}
-                                </h2>
-                                <div class="xbluegate-downloads" aria-label="xBluegate {{ group.label }} downloads">
-                                    {% for option in group.options %}
-                                        {% if option.url %}
-                                            <a class="xbluegate-download" href="{{ option.url }}">{{ option.label }} <span aria-hidden="true">↓</span></a>
-                                        {% endif %}
-                                    {% endfor %}
+            <p class="shop-intro">Choose the xBluegate release and download for your operating system and processor.</p>
+            {% if xbluegate_releases|selectattr('available')|list %}
+                {% for release in xbluegate_releases %}
+                    {% if release.available %}
+                        <section class="xbluegate-release" aria-labelledby="xbluegate-version-{{ release.version|replace('.', '-') }}">
+                            <header class="xbluegate-release-heading">
+                                <div>
+                                    <h2 id="xbluegate-version-{{ release.version|replace('.', '-') }}">xBluegate {{ release.version }}</h2>
+                                    <p>{{ release.summary }}</p>
                                 </div>
-                            </section>
-                        {% endif %}
-                    {% endfor %}
-                </div>
-                <a class="xbluegate-release-link" href="https://github.com/NivKol1440/bluegate/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">xBluegate release notes <span aria-hidden="true">↗</span></a>
+                                {% if loop.first %}
+                                    <span class="xbluegate-latest">Latest</span>
+                                {% endif %}
+                            </header>
+                            <div class="xbluegate-platform-grid">
+                                {% for group in release.groups %}
+                                    {% if group.available %}
+                                        <section class="xbluegate-platform-card" aria-labelledby="xbluegate-platform-{{ release.version|replace('.', '-') }}-{{ group.id }}">
+                                            <h3 class="xbluegate-platform" id="xbluegate-platform-{{ release.version|replace('.', '-') }}-{{ group.id }}">
+                                                {% if group.id == 'windows' %}
+                                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                        <path fill="#0078d4" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/>
+                                                    </svg>
+                                                {% elif group.id == 'linux' %}
+                                                    <img src="{{ url_for('static', filename='images/Logos/linux.svg') }}" alt="" aria-hidden="true">
+                                                {% elif group.id == 'macos' %}
+                                                    <img src="{{ url_for('static', filename='images/Logos/apple.svg') }}" alt="" aria-hidden="true">
+                                                {% endif %}
+                                                {{ group.label }}
+                                            </h3>
+                                            <div class="xbluegate-downloads" aria-label="xBluegate {{ release.version }} {{ group.label }} downloads">
+                                                {% for option in group.options %}
+                                                    {% if option.url %}
+                                                        <a class="xbluegate-download" href="{{ option.url }}">{{ option.label }} <span aria-hidden="true">↓</span></a>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        </section>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <a class="xbluegate-release-link" href="https://github.com/NivKol1440/bluegate/releases/tag/{{ release.tag }}" target="_blank" rel="noopener noreferrer">xBluegate {{ release.version }} release notes <span aria-hidden="true">↗</span></a>
+                        </section>
+                    {% endif %}
+                {% endfor %}
             {% else %}
                 <span class="shop-status"><span aria-hidden="true"></span> Download link coming soon</span>
                 <p class="xbluegate-unavailable">xBluegate downloads are temporarily unavailable.</p>

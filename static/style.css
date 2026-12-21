@@ -2160,6 +2160,53 @@ body:has(#page-xbluegate.active) #particles {
     gap: 0.25rem;
 }
 
+.xbluegate-release {
+    width: min(100%, 1000px);
+    padding: 1.25rem;
+    border: 1px solid rgba(231, 233, 234, 0.14);
+    border-radius: 22px;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.xbluegate-release + .xbluegate-release {
+    margin-top: 0.35rem;
+}
+
+.xbluegate-release-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.xbluegate-release-heading h2 {
+    color: #f1f2f3;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(1.25rem, 3vw, 1.7rem);
+    letter-spacing: -0.045em;
+}
+
+.xbluegate-release-heading p {
+    margin-top: 0.3rem;
+    color: rgba(231, 233, 234, 0.68);
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.xbluegate-latest {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid rgba(231, 233, 234, 0.2);
+    border-radius: 999px;
+    color: #e7e9ea;
+    font-family: "DM Mono", monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
 .xbluegate-platform-grid {
     display: grid;
     width: min(100%, 960px);
@@ -2244,7 +2291,8 @@ body:has(#page-xbluegate.active) #particles {
 }
 
 .xbluegate-release-link {
-    margin-top: 0.9rem;
+    display: inline-block;
+    margin-top: 1rem;
     color: #d4d7d9;
     font-size: 0.8rem;
     text-underline-offset: 3px;
@@ -2542,6 +2590,11 @@ body:has(#page-xbluegate.active) #particles {
     .shop-hero {
         min-height: 320px;
         border-radius: 22px;
+    }
+
+    .xbluegate-release {
+        padding: 0.9rem;
+        border-radius: 18px;
     }
 
     .shop-product-info {
