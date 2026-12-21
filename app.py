@@ -102,7 +102,12 @@ def home():
 
 
 @app.route('/bluegate')
-def bluegate():
+def legacy_xbluegate():
+    return redirect('/xbluegate', code=301)
+
+
+@app.route('/xbluegate')
+def xbluegate():
     download_groups = [
         {
             'id': 'windows',
@@ -110,12 +115,14 @@ def bluegate():
             'options': [
                 {
                     'label': 'Setup (.exe)',
-                    'env': 'BLUEGATE_DOWNLOAD_URL',
+                    'env': 'XBLUEGATE_DOWNLOAD_URL',
+                    'legacy_env': 'BLUEGATE_DOWNLOAD_URL',
                     'default': 'https://github.com/NivKol1440/bluegate/releases/download/v0.1.0/Bluegate_0.1.0_x64-setup.exe',
                 },
                 {
                     'label': 'Installer (.msi)',
-                    'env': 'BLUEGATE_MSI_DOWNLOAD_URL',
+                    'env': 'XBLUEGATE_MSI_DOWNLOAD_URL',
+                    'legacy_env': 'BLUEGATE_MSI_DOWNLOAD_URL',
                     'default': 'https://github.com/NivKol1440/bluegate/releases/download/v0.1.0/Bluegate_0.1.0_x64_en-US.msi',
                 },
             ],
@@ -126,12 +133,14 @@ def bluegate():
             'options': [
                 {
                     'label': 'AppImage (x64)',
-                    'env': 'BLUEGATE_LINUX_APPIMAGE_DOWNLOAD_URL',
+                    'env': 'XBLUEGATE_LINUX_APPIMAGE_DOWNLOAD_URL',
+                    'legacy_env': 'BLUEGATE_LINUX_APPIMAGE_DOWNLOAD_URL',
                     'default': 'https://github.com/NivKol1440/bluegate/releases/download/v0.1.0/BlueGate_0.1.0_amd64.AppImage',
                 },
                 {
                     'label': 'Debian / Ubuntu (.deb)',
-                    'env': 'BLUEGATE_LINUX_DEB_DOWNLOAD_URL',
+                    'env': 'XBLUEGATE_LINUX_DEB_DOWNLOAD_URL',
+                    'legacy_env': 'BLUEGATE_LINUX_DEB_DOWNLOAD_URL',
                     'default': 'https://github.com/NivKol1440/bluegate/releases/download/v0.1.0/BlueGate_0.1.0_amd64.deb',
                 },
             ],
@@ -142,12 +151,14 @@ def bluegate():
             'options': [
                 {
                     'label': 'Intel (.dmg)',
-                    'env': 'BLUEGATE_MACOS_INTEL_DOWNLOAD_URL',
+                    'env': 'XBLUEGATE_MACOS_INTEL_DOWNLOAD_URL',
+                    'legacy_env': 'BLUEGATE_MACOS_INTEL_DOWNLOAD_URL',
                     'default': 'https://github.com/NivKol1440/bluegate/releases/download/v0.1.0/BlueGate_0.1.0_x64.dmg',
                 },
                 {
                     'label': 'Apple Silicon (.dmg)',
-                    'env': 'BLUEGATE_MACOS_APPLE_SILICON_DOWNLOAD_URL',
+                    'env': 'XBLUEGATE_MACOS_APPLE_SILICON_DOWNLOAD_URL',
+                    'legacy_env': 'BLUEGATE_MACOS_APPLE_SILICON_DOWNLOAD_URL',
                     'default': 'https://github.com/NivKol1440/bluegate/releases/download/v0.1.0/BlueGate_0.1.0_aarch64.dmg',
                 },
             ],
@@ -155,7 +166,10 @@ def bluegate():
     ]
     for group in download_groups:
         for option in group['options']:
-            download_url = os.environ.get(option['env'], option['default']).strip()
+            download_url = os.environ.get(
+                option['env'],
+                os.environ.get(option['legacy_env'], option['default']),
+            ).strip()
             parsed_url = urlsplit(download_url)
             if parsed_url.scheme != 'https' or not parsed_url.netloc:
                 app.logger.warning('%s must be an absolute HTTPS URL.', option['env'])
@@ -166,8 +180,8 @@ def bluegate():
 
     return render_template(
         'index.html',
-        active_tab='bluegate',
-        bluegate_download_groups=download_groups,
+        active_tab='xbluegate',
+        xbluegate_download_groups=download_groups,
     )
 
 

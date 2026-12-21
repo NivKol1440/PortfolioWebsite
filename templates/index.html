@@ -28,7 +28,7 @@
     <nav class="site-nav" aria-label="Main navigation">
         <a href="{{ url_for('home') }}" {% if active_tab == 'home' %}aria-current="page"{% endif %}>Portfolio</a>
         <a href="{{ url_for('shop') }}" {% if active_tab == 'shop' %}aria-current="page"{% endif %}>Shop</a>
-        <a href="{{ url_for('bluegate') }}" {% if active_tab == 'bluegate' %}aria-current="page"{% endif %}>Bluegate</a>
+        <a href="{{ url_for('xbluegate') }}" {% if active_tab == 'xbluegate' %}aria-current="page"{% endif %}>xBluegate</a>
     </nav>
 
     <!-- ═══════ TAB CONTENT PAGES ═══════ -->
@@ -258,19 +258,19 @@
         </section>
     </main>
 
-    <!-- BLUEGATE DOWNLOAD PAGE -->
-    <main class="tab-page {% if active_tab == 'bluegate' %}active{% endif %}" id="page-bluegate">
-        <section class="shop-hero bluegate-hero" aria-labelledby="bluegate-title">
+    <!-- XBLUEGATE DOWNLOAD PAGE -->
+    <main class="tab-page {% if active_tab == 'xbluegate' %}active{% endif %}" id="page-xbluegate">
+        <section class="shop-hero xbluegate-hero" aria-labelledby="xbluegate-title">
             <img class="shop-hero-silhouette" src="{{ url_for('static', filename='images/Logos/Logo.png') }}" alt="" aria-hidden="true">
-            <p class="shop-eyebrow">BLUEGATE · VERSION 0.1.0</p>
-            <h1 id="bluegate-title">Blue<span>gate</span></h1>
-            <p class="shop-intro">Choose the Bluegate v0.1.0 download for your operating system and processor.</p>
-            {% if bluegate_download_groups|selectattr('available')|list %}
-                <div class="bluegate-platform-grid">
-                    {% for group in bluegate_download_groups %}
+            <p class="shop-eyebrow">XBLUEGATE · VERSION 0.1.0</p>
+            <h1 id="xbluegate-title">xBluegate</h1>
+            <p class="shop-intro">Choose the xBluegate v0.1.0 download for your operating system and processor.</p>
+            {% if xbluegate_download_groups|selectattr('available')|list %}
+                <div class="xbluegate-platform-grid">
+                    {% for group in xbluegate_download_groups %}
                         {% if group.available %}
-                            <section class="bluegate-platform-card" aria-labelledby="bluegate-platform-{{ group.id }}">
-                                <h2 class="bluegate-platform" id="bluegate-platform-{{ group.id }}">
+                            <section class="xbluegate-platform-card" aria-labelledby="xbluegate-platform-{{ group.id }}">
+                                <h2 class="xbluegate-platform" id="xbluegate-platform-{{ group.id }}">
                                     {% if group.id == 'windows' %}
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path fill="#0078d4" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/>
@@ -282,10 +282,10 @@
                                     {% endif %}
                                     {{ group.label }}
                                 </h2>
-                                <div class="bluegate-downloads" aria-label="{{ group.label }} downloads">
+                                <div class="xbluegate-downloads" aria-label="xBluegate {{ group.label }} downloads">
                                     {% for option in group.options %}
                                         {% if option.url %}
-                                            <a class="bluegate-download" href="{{ option.url }}">{{ option.label }} <span aria-hidden="true">↓</span></a>
+                                            <a class="xbluegate-download" href="{{ option.url }}">{{ option.label }} <span aria-hidden="true">↓</span></a>
                                         {% endif %}
                                     {% endfor %}
                                 </div>
@@ -293,10 +293,10 @@
                         {% endif %}
                     {% endfor %}
                 </div>
-                <a class="bluegate-release-link" href="https://github.com/NivKol1440/bluegate/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Release notes <span aria-hidden="true">↗</span></a>
+                <a class="xbluegate-release-link" href="https://github.com/NivKol1440/bluegate/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">xBluegate release notes <span aria-hidden="true">↗</span></a>
             {% else %}
                 <span class="shop-status"><span aria-hidden="true"></span> Download link coming soon</span>
-                <p class="bluegate-unavailable">Bluegate downloads are temporarily unavailable.</p>
+                <p class="xbluegate-unavailable">xBluegate downloads are temporarily unavailable.</p>
             {% endif %}
         </section>
     </main>

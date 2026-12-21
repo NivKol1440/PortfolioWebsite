@@ -2089,7 +2089,7 @@ body:has(#page-home.active) {
 
 body:has(#page-home.active),
 body:has(#page-shop.active),
-body:has(#page-bluegate.active) {
+body:has(#page-xbluegate.active) {
     background-color: #d4d7d9;
     background-image:
         linear-gradient(rgba(35, 38, 41, 0.035) 1px, transparent 1px),
@@ -2099,8 +2099,8 @@ body:has(#page-bluegate.active) {
 
 body:has(#page-shop.active) #ambientCanvas,
 body:has(#page-shop.active) #particles,
-body:has(#page-bluegate.active) #ambientCanvas,
-body:has(#page-bluegate.active) #particles {
+body:has(#page-xbluegate.active) #ambientCanvas,
+body:has(#page-xbluegate.active) #particles {
     display: none;
 }
 
@@ -2149,18 +2149,18 @@ body:has(#page-bluegate.active) #particles {
     color: #232629;
 }
 
-#page-bluegate.active {
+#page-xbluegate.active {
     width: min(1216px, calc(100% - 48px));
     max-width: none;
     padding: 7rem 0 5rem;
     color: #232629;
 }
 
-.bluegate-hero {
+.xbluegate-hero {
     gap: 0.25rem;
 }
 
-.bluegate-platform-grid {
+.xbluegate-platform-grid {
     display: grid;
     width: min(100%, 960px);
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
@@ -2168,7 +2168,7 @@ body:has(#page-bluegate.active) #particles {
     margin: 0.5rem 0 0.25rem;
 }
 
-.bluegate-platform-card {
+.xbluegate-platform-card {
     display: flex;
     min-width: 0;
     flex-direction: column;
@@ -2180,13 +2180,13 @@ body:has(#page-bluegate.active) #particles {
     background: rgba(255, 255, 255, 0.035);
 }
 
-.bluegate-downloads {
+.xbluegate-downloads {
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
 }
 
-.bluegate-platform {
+.xbluegate-platform {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2198,18 +2198,18 @@ body:has(#page-bluegate.active) #particles {
     font-weight: 700;
 }
 
-.bluegate-platform svg,
-.bluegate-platform img {
+.xbluegate-platform svg,
+.xbluegate-platform img {
     width: 22px;
     height: 22px;
     object-fit: contain;
 }
 
-.bluegate-platform img {
+.xbluegate-platform img {
     filter: brightness(0) invert(1);
 }
 
-.bluegate-download {
+.xbluegate-download {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2227,30 +2227,30 @@ body:has(#page-bluegate.active) #particles {
     transition: transform 160ms ease, background-color 160ms ease;
 }
 
-.bluegate-download:hover {
+.xbluegate-download:hover {
     transform: translateY(-2px);
     background: #f1f2f3;
 }
 
-.bluegate-download:focus-visible {
+.xbluegate-download:focus-visible {
     outline: 2px solid #d4d7d9;
     outline-offset: 4px;
 }
 
-.bluegate-unavailable {
+.xbluegate-unavailable {
     margin-top: 0.9rem;
     color: rgba(231, 233, 234, 0.62);
     font-size: 0.82rem;
 }
 
-.bluegate-release-link {
+.xbluegate-release-link {
     margin-top: 0.9rem;
     color: #d4d7d9;
     font-size: 0.8rem;
     text-underline-offset: 3px;
 }
 
-.bluegate-release-link:focus-visible {
+.xbluegate-release-link:focus-visible {
     outline: 2px solid #d4d7d9;
     outline-offset: 4px;
 }
@@ -2507,12 +2507,12 @@ body:has(#page-bluegate.active) #particles {
         padding-top: 6rem;
     }
 
-    #page-bluegate.active {
+    #page-xbluegate.active {
         width: min(100% - 32px, 1216px);
         padding-top: 6rem;
     }
 
-    .bluegate-platform-grid {
+    .xbluegate-platform-grid {
         grid-template-columns: minmax(0, 1fr);
     }
 
@@ -2578,7 +2578,7 @@ body:has(#page-bluegate.active) #particles {
     .tab-page,
     #page-home.active,
     #page-shop.active,
-    #page-bluegate.active {
+    #page-xbluegate.active {
         padding-bottom: calc(9rem + env(safe-area-inset-bottom));
     }
 
