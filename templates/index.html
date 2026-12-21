@@ -28,6 +28,7 @@
     <nav class="site-nav" aria-label="Main navigation">
         <a href="{{ url_for('home') }}" {% if active_tab == 'home' %}aria-current="page"{% endif %}>Portfolio</a>
         <a href="{{ url_for('shop') }}" {% if active_tab == 'shop' %}aria-current="page"{% endif %}>Shop</a>
+        <a href="{{ url_for('bluegate') }}" {% if active_tab == 'bluegate' %}aria-current="page"{% endif %}>Bluegate</a>
     </nav>
 
     <!-- ═══════ TAB CONTENT PAGES ═══════ -->
@@ -254,6 +255,35 @@
                 Want to be first to hear when the shop opens?
                 <a href="mailto:nivedhshijan@gmail.com?subject=NKS%20Merch%20launch">Get in touch <span aria-hidden="true">↗</span></a>
             </p>
+        </section>
+    </main>
+
+    <!-- BLUEGATE DOWNLOAD PAGE -->
+    <main class="tab-page {% if active_tab == 'bluegate' %}active{% endif %}" id="page-bluegate">
+        <section class="shop-hero bluegate-hero" aria-labelledby="bluegate-title">
+            <img class="shop-hero-silhouette" src="{{ url_for('static', filename='images/Logos/Logo.png') }}" alt="" aria-hidden="true">
+            <p class="shop-eyebrow">BLUEGATE · DOWNLOAD</p>
+            <h1 id="bluegate-title">Blue<span>gate</span></h1>
+            <p class="shop-intro">Bluegate v0.1.0 is available for Windows. Choose the installer that works best for you.</p>
+            {% if bluegate_download_options|selectattr('url')|list %}
+                <div class="bluegate-downloads" aria-label="Bluegate Windows installers">
+                    {% for option in bluegate_download_options %}
+                        {% if option.url %}
+                            <a class="bluegate-download" href="{{ option.url }}">{{ option.label }} <span aria-hidden="true">↓</span></a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <span class="bluegate-platform">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#0078d4" d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/>
+                    </svg>
+                    <span>Windows 11 · Version 0.1.0</span>
+                </span>
+                <a class="bluegate-release-link" href="https://github.com/NivKol1440/bluegate/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Release notes <span aria-hidden="true">↗</span></a>
+            {% else %}
+                <span class="shop-status"><span aria-hidden="true"></span> Download link coming soon</span>
+                <p class="bluegate-unavailable">Bluegate downloads are temporarily unavailable.</p>
+            {% endif %}
         </section>
     </main>
 

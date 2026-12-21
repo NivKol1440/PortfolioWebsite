@@ -7,6 +7,7 @@ import smtplib
 import sqlite3
 from contextlib import closing
 from email.message import EmailMessage
+from urllib.parse import urlsplit
 
 from flask import Flask, render_template, send_file, jsonify, abort, redirect, request
 
@@ -98,6 +99,37 @@ def _visitor_id():
 @app.route('/')
 def home():
     return render_template('index.html', active_tab='home')
+
+
+@app.route('/bluegate')
+def bluegate():
+    download_options = [
+        {
+            'label': 'Windows setup (.exe)',
+            'url': os.environ.get(
+                'BLUEGATE_DOWNLOAD_URL',
+                'https://github.com/NivKol1440/bluegate/releases/download/v0.1.0/Bluegate_0.1.0_x64-setup.exe',
+            ).strip(),
+        },
+        {
+            'label': 'Windows installer (.msi)',
+            'url': os.environ.get(
+                'BLUEGATE_MSI_DOWNLOAD_URL',
+                'https://github.com/NivKol1440/bluegate/releases/download/v0.1.0/Bluegate_0.1.0_x64_en-US.msi',
+            ).strip(),
+        },
+    ]
+    for option in download_options:
+        parsed_url = urlsplit(option['url'])
+        if parsed_url.scheme != 'https' or not parsed_url.netloc:
+            app.logger.warning('Bluegate download URLs must be absolute HTTPS URLs.')
+            option['url'] = None
+
+    return render_template(
+        'index.html',
+        active_tab='bluegate',
+        bluegate_download_options=download_options,
+    )
 
 
 @app.route('/shop')
