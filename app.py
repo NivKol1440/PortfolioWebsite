@@ -110,6 +110,55 @@ def legacy_xbluegate():
 def xbluegate():
     xbluegate_releases = [
         {
+            'version': '3.0.0',
+            'tag': 'v3.0.0',
+            'summary': 'A simpler AI workspace with live system usage and device identification.',
+            'groups': [
+                {
+                    'id': 'windows',
+                    'label': 'Windows 11',
+                    'options': [
+                        {
+                            'label': 'Setup (.exe)',
+                            'default': 'https://github.com/NivKol1440/bluegate/releases/download/v3.0.0/xBluegate_3.0.0_x64-setup.exe',
+                        },
+                        {
+                            'label': 'Installer (.msi)',
+                            'default': 'https://github.com/NivKol1440/bluegate/releases/download/v3.0.0/xBluegate_3.0.0_x64_en-US.msi',
+                        },
+                    ],
+                },
+                {
+                    'id': 'linux',
+                    'label': 'Linux',
+                    'options': [
+                        {
+                            'label': 'AppImage (x64)',
+                            'default': 'https://github.com/NivKol1440/bluegate/releases/download/v3.0.0/xBluegate_3.0.0_amd64.AppImage',
+                        },
+                        {
+                            'label': 'Debian / Ubuntu (.deb)',
+                            'default': 'https://github.com/NivKol1440/bluegate/releases/download/v3.0.0/xBluegate_3.0.0_amd64.deb',
+                        },
+                    ],
+                },
+                {
+                    'id': 'macos',
+                    'label': 'macOS',
+                    'options': [
+                        {
+                            'label': 'Intel (.dmg)',
+                            'default': 'https://github.com/NivKol1440/bluegate/releases/download/v3.0.0/xBluegate_3.0.0_x64.dmg',
+                        },
+                        {
+                            'label': 'Apple Silicon (.dmg)',
+                            'default': 'https://github.com/NivKol1440/bluegate/releases/download/v3.0.0/xBluegate_3.0.0_aarch64.dmg',
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             'version': '2.0.0',
             'tag': 'v2.0.0',
             'summary': 'A simpler AI workspace with live system usage.',

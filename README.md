@@ -25,7 +25,7 @@ Visit `http://127.0.0.1:1440`
 To receive email alerts for each visit from a browser that opted in, configure `VISITOR_NOTIFICATION_EMAIL`, `SMTP_USERNAME`, and `SMTP_PASSWORD` in the server environment. `SMTP_FROM` defaults to `SMTP_USERNAME`; `SMTP_HOST` defaults to `smtp.gmail.com` and `SMTP_PORT` to `465`. Never commit email credentials.
 **Render does not let outgoing alerts for example while using smpt; email may not recieved or sent**
 
-The xBluegate download page at `/xbluegate` lists v2.0.0 above the preserved v0.1.0 downloads. The previous `/bluegate` address redirects to the new page. Override a v0.1.0 link with its matching HTTPS environment variable: `XBLUEGATE_DOWNLOAD_URL`, `XBLUEGATE_MSI_DOWNLOAD_URL`, `XBLUEGATE_LINUX_APPIMAGE_DOWNLOAD_URL`, `XBLUEGATE_LINUX_DEB_DOWNLOAD_URL`, `XBLUEGATE_MACOS_INTEL_DOWNLOAD_URL`, or `XBLUEGATE_MACOS_APPLE_SILICON_DOWNLOAD_URL`. The previous `BLUEGATE_*_DOWNLOAD_URL` variables remain supported as fallbacks.
+The xBluegate download page at `/xbluegate` lists v3.0.0 and v2.0.0 above the preserved v0.1.0 downloads. The previous `/bluegate` address redirects to the new page. Override a v0.1.0 link with its matching HTTPS environment variable: `XBLUEGATE_DOWNLOAD_URL`, `XBLUEGATE_MSI_DOWNLOAD_URL`, `XBLUEGATE_LINUX_APPIMAGE_DOWNLOAD_URL`, `XBLUEGATE_LINUX_DEB_DOWNLOAD_URL`, `XBLUEGATE_MACOS_INTEL_DOWNLOAD_URL`, or `XBLUEGATE_MACOS_APPLE_SILICON_DOWNLOAD_URL`. The previous `BLUEGATE_*_DOWNLOAD_URL` variables remain supported as fallbacks.
 
 ## Deploy to Render
 
