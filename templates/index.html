@@ -261,21 +261,35 @@
     <!-- XBLUEGATE DOWNLOAD PAGE -->
     <main class="tab-page {% if active_tab == 'xbluegate' %}active{% endif %}" id="page-xbluegate">
         <section class="shop-hero xbluegate-hero" aria-labelledby="xbluegate-title">
-            <img class="shop-hero-silhouette" src="{{ url_for('static', filename='images/Logos/Logo.png') }}" alt="" aria-hidden="true">
-            <p class="shop-eyebrow">XBLUEGATE · DOWNLOAD</p>
-            <h1 id="xbluegate-title">xBluegate</h1>
-            <p class="shop-intro">Choose the xBluegate release and download for your operating system and processor.</p>
+            <div class="xbluegate-product-intro">
+                <div class="xbluegate-app-mark" aria-hidden="true"><span>x</span></div>
+                <p class="shop-eyebrow">YOUR DESKTOP, AT A GLANCE</p>
+                <h1 id="xbluegate-title">xBluegate</h1>
+                <p class="shop-intro">A simpler AI workspace with live system usage and device identification.</p>
+                <div class="xbluegate-product-facts" aria-label="Supported platforms">
+                    <span>Windows 11</span>
+                    <span>macOS</span>
+                    <span>Linux</span>
+                </div>
+            </div>
             {% if xbluegate_releases|selectattr('available')|list %}
+                <div class="xbluegate-download-heading">
+                    <div>
+                        <p class="shop-eyebrow">DOWNLOADS</p>
+                        <h2>Choose your version</h2>
+                    </div>
+                    <p>Installers are hosted on GitHub.</p>
+                </div>
                 {% for release in xbluegate_releases %}
                     {% if release.available %}
-                        <section class="xbluegate-release" aria-labelledby="xbluegate-version-{{ release.version|replace('.', '-') }}">
+                        <section class="xbluegate-release {% if loop.first %}xbluegate-release-latest{% endif %}" aria-labelledby="xbluegate-version-{{ release.version|replace('.', '-') }}">
                             <header class="xbluegate-release-heading">
                                 <div>
                                     <h2 id="xbluegate-version-{{ release.version|replace('.', '-') }}">xBluegate {{ release.version }}</h2>
                                     <p>{{ release.summary }}</p>
                                 </div>
                                 {% if loop.first %}
-                                    <span class="xbluegate-latest">Latest</span>
+                                    <span class="xbluegate-latest"><span aria-hidden="true"></span> Latest</span>
                                 {% endif %}
                             </header>
                             <div class="xbluegate-platform-grid">
@@ -305,7 +319,7 @@
                                     {% endif %}
                                 {% endfor %}
                             </div>
-                            <a class="xbluegate-release-link" href="https://github.com/NivKol1440/bluegate/releases/tag/{{ release.tag }}" target="_blank" rel="noopener noreferrer">xBluegate {{ release.version }} release notes <span aria-hidden="true">↗</span></a>
+                            <a class="xbluegate-release-link" href="https://github.com/NivKol1440/bluegate/releases/tag/{{ release.tag }}" target="_blank" rel="noopener noreferrer">View release details <span aria-hidden="true">↗</span></a>
                         </section>
                     {% endif %}
                 {% endfor %}
