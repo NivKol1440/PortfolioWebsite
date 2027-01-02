@@ -2131,6 +2131,47 @@ body:has(#page-xbluegate.active) #particles {
     transition: background-color 160ms ease, color 160ms ease;
 }
 
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #62686d;
+    cursor: pointer;
+    font-family: "Manrope", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(35, 38, 41, 0.08);
+    color: #232629;
+}
+
+.theme-toggle svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.theme-toggle-sun {
+    display: none;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #70777c;
+    outline-offset: 3px;
+}
+
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
     background: #232629;
@@ -2760,7 +2801,8 @@ body:has(#page-xbluegate.active) #particles {
         transform: translateX(-50%);
     }
 
-    .site-nav a {
+    .site-nav a,
+    .site-nav .theme-toggle {
         display: flex;
         min-width: 0;
         min-height: 48px;
@@ -3017,6 +3059,179 @@ body:has(#page-xbluegate.active) #particles {
     background: #f1f2f3;
     color: #41474b;
     font-weight: 600;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+    background-color: #111416;
+    background-image:
+        linear-gradient(rgba(231, 233, 234, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(231, 233, 234, 0.035) 1px, transparent 1px);
+    color: #e7e9ea;
+}
+
+html[data-theme="dark"] body:has(#page-home.active) {
+    --home-ink: #e7e9ea;
+    --home-muted: rgba(231, 233, 234, 0.66);
+    --home-paper: #111416;
+    --home-panel: #282d31;
+    --home-line: rgba(231, 233, 234, 0.15);
+    --home-accent: #c4c8cb;
+    --home-acid: #d0d3d5;
+    background-color: var(--home-paper);
+    background-image:
+        linear-gradient(rgba(231, 233, 234, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(231, 233, 234, 0.035) 1px, transparent 1px);
+    color: var(--home-ink);
+}
+
+html[data-theme="dark"] body:has(#page-home.active)::before {
+    background: radial-gradient(
+        360px circle at var(--cursor-x) var(--cursor-y),
+        rgba(231, 233, 234, 0.08),
+        rgba(192, 196, 199, 0.045) 35%,
+        transparent 72%
+    );
+}
+
+html[data-theme="dark"] #page-home .venture-card-bg,
+html[data-theme="dark"] #page-home .skill-card {
+    border-color: var(--home-line);
+    background: rgba(40, 45, 49, 0.9);
+}
+
+html[data-theme="dark"] #page-home .venture-card:hover .venture-card-bg,
+html[data-theme="dark"] #page-home .skill-card:hover {
+    border-color: rgba(208, 211, 213, 0.34);
+    background: #343a3f;
+}
+
+html[data-theme="dark"] #page-home .venture-card:hover,
+html[data-theme="dark"] #page-home .skill-card:hover {
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.72);
+}
+
+html[data-theme="dark"] #page-home .venture-description summary {
+    border-color: rgba(231, 233, 234, 0.3);
+    color: #e7e9ea;
+}
+
+html[data-theme="dark"] #page-home .venture-description summary:hover,
+html[data-theme="dark"] #page-home .venture-description[open] summary {
+    border-color: #e7e9ea;
+    background: #e7e9ea;
+    color: #232629;
+}
+
+html[data-theme="dark"] body:has(#page-shop.active),
+html[data-theme="dark"] body:has(#page-xbluegate.active) {
+    background-color: #111416;
+    background-image:
+        linear-gradient(rgba(231, 233, 234, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(231, 233, 234, 0.035) 1px, transparent 1px);
+}
+
+html[data-theme="dark"] .site-nav {
+    border-color: rgba(231, 233, 234, 0.14);
+    background: rgba(25, 28, 31, 0.94);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="dark"] .site-nav a {
+    color: rgba(231, 233, 234, 0.68);
+}
+
+html[data-theme="dark"] .site-nav a:hover,
+html[data-theme="dark"] .site-nav a[aria-current="page"] {
+    background: #e7e9ea;
+    color: #232629;
+}
+
+html[data-theme="dark"] .theme-toggle {
+    color: rgba(231, 233, 234, 0.78);
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+    background: rgba(231, 233, 234, 0.12);
+    color: #fff;
+}
+
+html[data-theme="dark"] .theme-toggle-moon {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-toggle-sun {
+    display: block;
+}
+
+html[data-theme="dark"] .theme-toggle:focus-visible,
+html[data-theme="dark"] .site-nav a:focus-visible {
+    outline-color: #d0d3d5;
+}
+
+html[data-theme="dark"] #page-shop.active {
+    color: #e7e9ea;
+}
+
+html[data-theme="dark"] .shop-section-heading .shop-eyebrow,
+html[data-theme="dark"] .shop-section-heading h2,
+html[data-theme="dark"] .shop-section-heading > p,
+html[data-theme="dark"] .shop-contact,
+html[data-theme="dark"] .shop-contact a {
+    color: #e7e9ea;
+}
+
+html[data-theme="dark"] .shop-section-heading > p,
+html[data-theme="dark"] .shop-contact,
+html[data-theme="dark"] .shop-product-info p {
+    color: rgba(231, 233, 234, 0.66);
+}
+
+html[data-theme="dark"] .shop-product-card {
+    border-color: rgba(231, 233, 234, 0.16);
+    background: #202428;
+}
+
+html[data-theme="dark"] .shop-product-info h3 {
+    color: #f1f2f3;
+}
+
+html[data-theme="dark"] .shop-coming-soon {
+    border-color: rgba(231, 233, 234, 0.18);
+    color: rgba(231, 233, 234, 0.7);
+}
+
+html[data-theme="dark"] .privacy-banner {
+    border-color: rgba(231, 233, 234, 0.16);
+    background: rgba(34, 38, 41, 0.98);
+    color: #e7e9ea;
+}
+
+html[data-theme="dark"] .privacy-banner p,
+html[data-theme="dark"] .privacy-name-label {
+    color: rgba(231, 233, 234, 0.72);
+}
+
+html[data-theme="dark"] .privacy-name-input {
+    border-color: rgba(231, 233, 234, 0.22);
+    background: #171a1d;
+    color: #f1f2f3;
+}
+
+html[data-theme="dark"] .privacy-choice-secondary,
+html[data-theme="dark"] .privacy-settings {
+    border-color: rgba(231, 233, 234, 0.22);
+    background: #343a3f;
+    color: #f1f2f3;
+}
+
+html[data-theme="dark"] .privacy-choice-button:focus-visible,
+html[data-theme="dark"] .privacy-settings:focus-visible,
+html[data-theme="dark"] .privacy-name-input:focus-visible {
+    outline-color: #d0d3d5;
 }
 
 @media (max-width: 768px) {

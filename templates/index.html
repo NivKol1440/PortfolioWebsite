@@ -12,8 +12,19 @@
     <link rel="icon" type="image/x-icon" href="{{ url_for('favicon') }}?v=6">
     <link rel="shortcut icon" href="{{ url_for('favicon') }}?v=6">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            if (savedTheme === 'dark' || savedTheme === 'light') {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            console.warn('The saved theme preference could not be loaded.', error);
+        }
+    </script>
     <script src="{{ url_for('static', filename='loading.js') }}" defer></script>
     <script src="{{ url_for('static', filename='privacy.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='theme.js') }}" defer></script>
 </head>
 <body>
 
@@ -29,6 +40,11 @@
         <a href="{{ url_for('home') }}" {% if active_tab == 'home' %}aria-current="page"{% endif %}>Portfolio</a>
         <a href="{{ url_for('shop') }}" {% if active_tab == 'shop' %}aria-current="page"{% endif %}>Shop</a>
         <a href="{{ url_for('xbluegate') }}" {% if active_tab == 'xbluegate' %}aria-current="page"{% endif %}>xBluegate</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+            <svg class="theme-toggle-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.5A8.5 8.5 0 0 1 8.5 3.6a8.6 8.6 0 1 0 11.9 11.9Z"/></svg>
+            <svg class="theme-toggle-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <span class="theme-toggle-label">Dark</span>
+        </button>
     </nav>
 
     <!-- ═══════ TAB CONTENT PAGES ═══════ -->
